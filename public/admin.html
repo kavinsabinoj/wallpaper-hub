@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wallpaper Hub Admin</title><link rel="stylesheet" href="/style.css">
+<style>table{width:100%;border-collapse:collapse}td,th{padding:10px;text-align:left;border-bottom:1px solid var(--line);font-size:.92rem}th{color:var(--mut);font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px}.stats div{padding:18px;border-radius:16px;background:var(--card);border:1px solid var(--line)}.stats b{display:block;font-size:1.8rem}
+.form{display:grid;gap:12px;padding:20px;border-radius:20px;background:var(--card);border:1px solid var(--line)}.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.form label{color:var(--mut);font-size:.85rem;display:grid;gap:4px}.wrap{overflow-x:auto}.msg{padding:12px 0;border-bottom:1px solid var(--line)}#err{color:#ff7a90}</style></head><body>
+<header class="nav"><a class="logo" href="/">Wallpaper Hub Admin</a><nav id="links"><a href="/">View site</a><a href="#" id="out" hidden>Log out</a></nav></header>
+<main id="app"></main>
+<script>
+const app = document.getElementById('app'); let token = sessionStorage.token, cats = [];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const mb = n => (n / 1048576).toFixed(1) + ' MB';
+async function call(url, opt = {}) {
+  opt.headers = { ...(opt.headers || {}), 'x-token': token };
+  const r = await fetch('/api' + url, opt), d = await r.json();
+  if (r.status === 401 && token) { sessionStorage.removeItem('token'); token = null; login(); throw d; }
+  if (!r.ok) throw d; return d;
+}
+function login(msg = '') {
+  document.getElementById('out').hidden = true;
+  app.innerHTML = `<div class="page"><h1>Admin login</h1><form id="lf"><input type="password" name="password" placeholder="Admin password" required autofocus><button class="btn pri">Log in</button><p id="err">${msg}</p></form></div>`;
+  document.getElementById('lf').onsubmit = async e => {
+    e.preventDefault();
+    const r = await fetch('/api/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ password: e.target.password.value }) }), d = await r.json();
+    if (!r.ok) return document.getElementById('err').textContent = d.error;
+    token = sessionStorage.token = d.token; dash();
+  };
+}
+async function dash(edit) {
+  document.getElementById('out').hidden = false;
+  const [list, msgs] = await Promise.all([fetch('/api/wallpapers').then(r => r.json()), call('/admin/messages')]);
+  cats = (await fetch('/api/categories').then(r => r.json())).filter(c => !c.virtual).map(c => c.name);
+  const sum = k => list.reduce((a, w) => a + w[k], 0), w = edit && list.find(x => x.id === edit), has = k => w && w.res.find(r => r.key === k);
+  app.innerHTML = `<section style="margin-top:36px"><div class="stats"><div><b>${list.length}</b>Wallpapers</div><div><b>${sum('downloads')}</b>Total downloads</div><div><b>${sum('likes')}</b>Total likes</div><div><b>${msgs.length}</b>Messages</div></div></section>
+  <section><h2 style="margin-bottom:14px">${w ? 'Edit “' + esc(w.title) + '”' : 'Upload a new wallpaper'}</h2>
+  <form class="form" id="uf"><div class="row"><label>Title<input name="title" required value="${esc(w?.title)}"></label>
+  <label>Category<select name="category">${cats.map(c => `<option ${w?.category == c ? 'selected' : ''}>${c}</option>`)}</select></label></div>
+  <label>Description<textarea name="description" rows="2">${esc(w?.description)}</textarea></label>
+  <div class="row">${[['fhd', 'Full HD (1920×1080)'], ['2k', '2K (2560×1440)'], ['4k', '4K (3840×2160)'], ['8k', '8K (7680×4320)']].map(([k, t]) => `<label>${t}${has(k) ? ' – uploaded, choose a file to replace' : ''}<input type="file" name="${k}" accept=".jpg,.jpeg,.png"></label>`).join('')}</div>
+  <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" name="featured" ${w?.featured ? 'checked' : ''}> Show in “Featured wallpapers”</label>
+  <div style="display:flex;gap:10px"><button class="btn pri">${w ? 'Save changes' : 'Upload wallpaper'}</button>${w ? '<button type="button" class="btn" id="cancel">Cancel</button>' : ''}</div><p id="err"></p></form></section>
+  <section><h2 style="margin-bottom:14px">All wallpapers</h2><div class="wrap"><table><tr><th></th><th>Title</th><th>Category</th><th>Sizes</th><th>Downloads</th><th>Likes</th><th></th></tr>
+  ${list.map(x => `<tr><td><img src="${x.thumb}" width="64" style="border-radius:8px"></td><td>${esc(x.title)}</td><td>${esc(x.category)}</td><td>${x.res.map(r => r.label + ' (' + mb(r.size) + ')').join(', ')}</td><td>${x.downloads}</td><td>${x.likes}</td>
+  <td style="white-space:nowrap"><button class="btn sm" data-edit="${x.id}">Edit</button> <button class="btn sm" data-del="${x.id}">Delete</button></td></tr>`).join('')}</table></div></section>
+  <section><h2 style="margin-bottom:14px">Messages</h2>${msgs.map(m => `<div class="msg"><b>${esc(m.name)}</b> &lt;${esc(m.email)}&gt; <small>${new Date(m.date).toLocaleString()}</small><p>${esc(m.message)}</p></div>`).join('') || '<p class="empty">No messages yet.</p>'}</section>`;
+  document.getElementById('uf').onsubmit = async e => {
+    e.preventDefault(); const err = document.getElementById('err'); err.textContent = 'Uploading, please wait…';
+    try { await call(w ? '/admin/wallpapers/' + w.id : '/admin/wallpapers', { method: w ? 'PUT' : 'POST', body: new FormData(e.target) }); dash(); } catch (x) { err.textContent = x.error || 'Upload failed'; }
+  };
+  if (w) document.getElementById('cancel').onclick = () => dash();
+  app.querySelectorAll('[data-edit]').forEach(b => b.onclick = () => { dash(b.dataset.edit); scrollTo(0, 0); });
+  app.querySelectorAll('[data-del]').forEach(b => b.onclick = async () => { if (confirm('Delete this wallpaper and its files? This cannot be undone.')) { await call('/admin/wallpapers/' + b.dataset.del, { method: 'DELETE' }); dash(); } });
+}
+document.getElementById('out').onclick = e => { e.preventDefault(); sessionStorage.removeItem('token'); token = null; login(); };
+token ? dash().catch(() => login()) : login();
+</script></body></html>

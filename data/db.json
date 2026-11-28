@@ -1,0 +1,401 @@
+{
+ "wallpapers": [
+  {
+   "id": "s0",
+   "title": "Midnight Aurora",
+   "description": "A sample nature placeholder wallpaper generated for Wallora. Replace it with your own from the admin page.",
+   "category": "Nature",
+   "featured": true,
+   "likes": 44,
+   "downloads": 87,
+   "created": 1760000000000,
+   "files": {
+    "fhd": {
+     "file": "seed0_fhd.jpg",
+     "w": 1920,
+     "h": 1080,
+     "size": 56678
+    },
+    "2k": {
+     "file": "seed0_2k.jpg",
+     "w": 2560,
+     "h": 1440,
+     "size": 91712
+    },
+    "4k": {
+     "file": "seed0_4k.jpg",
+     "w": 3840,
+     "h": 2160,
+     "size": 184669
+    },
+    "8k": {
+     "file": "seed0_8k.jpg",
+     "w": 7680,
+     "h": 4320,
+     "size": 633569
+    }
+   }
+  },
+  {
+   "id": "s1",
+   "title": "Crimson Apex",
+   "description": "A sample ferrari placeholder wallpaper generated for Wallora. Replace it with your own from the admin page.",
+   "category": "Ferrari",
+   "featured": true,
+   "likes": 53,
+   "downloads": 343,
+   "created": 1760086400000,
+   "files": {
+    "fhd": {
+     "file": "seed1_fhd.jpg",
+     "w": 1920,
+     "h": 1080,
+     "size": 48231
+    }
+   }
+  },
+  {
+   "id": "s2",
+   "title": "Raging Bull",
+   "description": "A sample lamborghini placeholder wallpaper generated for Wallora. Replace it with your own from the admin page.",
+   "category": "Lamborghini",
+   "featured": true,
+   "likes": 9,
+   "downloads": 47,
+   "created": 1760172800000,
+   "files": {
+    "fhd": {
+     "file": "seed2_fhd.jpg",
+     "w": 1920,
+     "h": 1080,
+     "size": 56855
+    },
+    "4k": {
+     "file": "seed2_4k.jpg",
+     "w": 3840,
+     "h": 2160,
+     "size": 184546
+    }
+   }
+  },
+  {
+   "id": "s3",
+   "title": "Silver Arrow",
+   "description": "A sample mercedes-benz placeholder wallpaper generated for Wallora. Replace it with your own from the admin page.",
+   "category": "Mercedes-Benz",
+   "featured": true,
+   "likes": 71,
+   "downloads": 58,
+   "created": 1760259200000,
+   "files": {
+    "fhd": {
+     "file": "seed3_fhd.jpg",
+     "w": 1920,
+     "h": 1080,
+     "size": 60177
+    },
+    "2k": {
+     "file": "seed3_2k.jpg",
+     "w": 2560,
+     "h": 1440,
+     "size": 99868
+    }
+   }
+  },
+  {
+   "id": "s4",
+   "title": "Blue Propeller",
+   "description": "A sample bmw placeholder wallpaper generated for Wallora. Replace it with your own from the admin page.",
+   "category": "BMW",
+   "featured": false,
+   "likes": 49,
+   "downloads": 308,
+   "created": 1760345600000,
+   "files": {
+    "fhd": {
+     "file": "seed4_fhd.jpg",
+     "w": 1920,
+     "h": 1080,
+     "size": 50004
+    },
+    "4k": {
+     "file": "seed4_4k.jpg",
+     "w": 3840,
+     "h": 2160,
+     "size": 165082
+    }
+   }
+  },
+  {
+   "id": "s5",
+   "title": "Peak Dawn",
+   "description": "A sample mountains placeholder wallpaper generated for Wallora. Replace it with your own from the admin page.",
+   "category": "Mountains",
+   "featured": false,
+   "likes": 10,
+   "downloads": 269,
+   "created": 1760432000000,
+   "files": {
+    "fhd": {
+     "file": "seed5_fhd.jpg",
+     "w": 1920,
+     "h": 1080,
+     "size": 62681
+    }
+   }
+  },
+  {
+   "id": "s6",
+   "title": "Neon Samurai",
+   "description": "A sample anime placeholder wallpaper generated for Wallora. Replace it with your own from the admin page.",
+   "category": "Anime",
+   "featured": false,
+   "likes": 30,
+   "downloads": 29,
+   "created": 1760518400000,
+   "files": {
+    "fhd": {
+     "file": "seed6_fhd.jpg",
+     "w": 1920,
+     "h": 1080,
+     "size": 54597
+    },
+    "2k": {
+     "file": "seed6_2k.jpg",
+     "w": 2560,
+     "h": 1440,
+     "size": 87974
+    },
+    "4k": {
+     "file": "seed6_4k.jpg",
+     "w": 3840,
+     "h": 2160,
+     "size": 176923
+    }
+   }
+  },
+  {
+   "id": "s7",
+   "title": "Final Boss",
+   "description": "A sample gaming placeholder wallpaper generated for Wallora. Replace it with your own from the admin page.",
+   "category": "Gaming",
+   "featured": false,
+   "likes": 14,
+   "downloads": 232,
+   "created": 1760604800000,
+   "files": {
+    "fhd": {
+     "file": "seed7_fhd.jpg",
+     "w": 1920,
+     "h": 1080,
+     "size": 58069
+    }
+   }
+  },
+  {
+   "id": "s8",
+   "title": "Nebula Drift",
+   "description": "A sample space placeholder wallpaper generated for Wallora. Replace it with your own from the admin page.",
+   "category": "Space",
+   "featured": false,
+   "likes": 56,
+   "downloads": 45,
+   "created": 1760691200000,
+   "files": {
+    "fhd": {
+     "file": "seed8_fhd.jpg",
+     "w": 1920,
+     "h": 1080,
+     "size": 52698
+    },
+    "4k": {
+     "file": "seed8_4k.jpg",
+     "w": 3840,
+     "h": 2160,
+     "size": 172666
+    }
+   }
+  },
+  {
+   "id": "s9",
+   "title": "Circuit Bloom",
+   "description": "A sample technology placeholder wallpaper generated for Wallora. Replace it with your own from the admin page.",
+   "category": "Technology",
+   "featured": false,
+   "likes": 33,
+   "downloads": 56,
+   "created": 1760777600000,
+   "files": {
+    "fhd": {
+     "file": "seed9_fhd.jpg",
+     "w": 1920,
+     "h": 1080,
+     "size": 70195
+    },
+    "2k": {
+     "file": "seed9_2k.jpg",
+     "w": 2560,
+     "h": 1440,
+     "size": 110615
+    }
+   }
+  },
+  {
+   "id": "s10",
+   "title": "Liquid Gold",
+   "description": "A sample abstract placeholder wallpaper generated for Wallora. Replace it with your own from the admin page.",
+   "category": "Abstract",
+   "featured": false,
+   "likes": 73,
+   "downloads": 227,
+   "created": 1760864000000,
+   "files": {
+    "fhd": {
+     "file": "seed10_fhd.jpg",
+     "w": 1920,
+     "h": 1080,
+     "size": 69096
+    },
+    "4k": {
+     "file": "seed10_4k.jpg",
+     "w": 3840,
+     "h": 2160,
+     "size": 217886
+    }
+   }
+  },
+  {
+   "id": "s11",
+   "title": "Quiet Dunes",
+   "description": "A sample minimalist placeholder wallpaper generated for Wallora. Replace it with your own from the admin page.",
+   "category": "Minimalist",
+   "featured": false,
+   "likes": 10,
+   "downloads": 299,
+   "created": 1760950400000,
+   "files": {
+    "fhd": {
+     "file": "seed11_fhd.jpg",
+     "w": 1920,
+     "h": 1080,
+     "size": 61789
+    }
+   }
+  },
+  {
+   "id": "s12",
+   "title": "Night Highway",
+   "description": "A sample cars placeholder wallpaper generated for Wallora. Replace it with your own from the admin page.",
+   "category": "Cars",
+   "featured": false,
+   "likes": 18,
+   "downloads": 124,
+   "created": 1761036800000,
+   "files": {
+    "fhd": {
+     "file": "seed12_fhd.jpg",
+     "w": 1920,
+     "h": 1080,
+     "size": 64785
+    },
+    "2k": {
+     "file": "seed12_2k.jpg",
+     "w": 2560,
+     "h": 1440,
+     "size": 102319
+    },
+    "4k": {
+     "file": "seed12_4k.jpg",
+     "w": 3840,
+     "h": 2160,
+     "size": 199799
+    }
+   }
+  },
+  {
+   "id": "s13",
+   "title": "Glacier Light",
+   "description": "A sample mountains placeholder wallpaper generated for Wallora. Replace it with your own from the admin page.",
+   "category": "Mountains",
+   "featured": false,
+   "likes": 83,
+   "downloads": 331,
+   "created": 1761123200000,
+   "files": {
+    "fhd": {
+     "file": "seed13_fhd.jpg",
+     "w": 1920,
+     "h": 1080,
+     "size": 61115
+    }
+   }
+  },
+  {
+   "id": "s14",
+   "title": "Pixel Rain",
+   "description": "A sample gaming placeholder wallpaper generated for Wallora. Replace it with your own from the admin page.",
+   "category": "Gaming",
+   "featured": false,
+   "likes": 77,
+   "downloads": 41,
+   "created": 1761209600000,
+   "files": {
+    "fhd": {
+     "file": "seed14_fhd.jpg",
+     "w": 1920,
+     "h": 1080,
+     "size": 58961
+    },
+    "4k": {
+     "file": "seed14_4k.jpg",
+     "w": 3840,
+     "h": 2160,
+     "size": 190643
+    }
+   }
+  },
+  {
+   "id": "s15",
+   "title": "Solar Wind",
+   "description": "A sample space placeholder wallpaper generated for Wallora. Replace it with your own from the admin page.",
+   "category": "Space",
+   "featured": false,
+   "likes": 76,
+   "downloads": 309,
+   "created": 1761296000000,
+   "files": {
+    "fhd": {
+     "file": "seed15_fhd.jpg",
+     "w": 1920,
+     "h": 1080,
+     "size": 50232
+    },
+    "2k": {
+     "file": "seed15_2k.jpg",
+     "w": 2560,
+     "h": 1440,
+     "size": 82380
+    }
+   }
+  },
+  {
+   "id": "664abceee6",
+   "likes": 0,
+   "downloads": 1,
+   "created": 1795694489951,
+   "files": {
+    "fhd": {
+     "file": "adc1602b8754fda9.jpg",
+     "w": 400,
+     "h": 225,
+     "size": 17528
+    }
+   },
+   "title": "bmw",
+   "description": "",
+   "category": "BMW",
+   "featured": false
+  }
+ ],
+ "messages": []
+}
